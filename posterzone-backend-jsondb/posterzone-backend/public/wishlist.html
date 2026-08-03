@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wishlist — Poster.Zone</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="chrome-header"></div>
+
+<main class="wrap" style="padding-top:64px; padding-bottom:64px;">
+  <div class="page-head">
+    <div class="eyebrow">Saved for later</div>
+    <h1 style="display:flex; align-items:center; gap:16px;">
+      Your wishlist
+      <svg viewBox="0 0 24 24" width="32" height="32" fill="#FF3B30" stroke="none"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
+    </h1>
+  </div>
+
+  <div class="grid-4" id="wishlist-grid" style="display:none;"></div>
+
+  <div class="empty-box" id="wishlist-empty">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
+    <div class="msg">Nothing saved yet.</div>
+    <p>Tap the heart on any poster to save it here.</p>
+    <a href="shop.html" class="btn mt-8" style="margin-top:24px; display:inline-flex;">Browse Shop</a>
+  </div>
+</main>
+
+<div id="chrome-footer"></div>
+
+<script src="js/api.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/partials.js"></script>
+<script src="js/render.js"></script>
+<script>
+  mountChrome("");
+  renderWishlistPage();
+  document.addEventListener("pz:products-ready", renderWishlistPage);
+</script>
+</body>
+</html>

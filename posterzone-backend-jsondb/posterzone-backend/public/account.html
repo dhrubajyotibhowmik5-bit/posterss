@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account — Poster.Zone</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="chrome-header"></div>
+
+<main class="wrap" style="padding-top:64px; padding-bottom:64px;">
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:40px;">
+    <div>
+      <div class="eyebrow">Account</div>
+      <h1 class="font-serif" style="font-size:clamp(40px,6vw,60px); margin:8px 0 0;">Hi, <span id="acct-name">there</span><span class="accent">.</span></h1>
+      <p style="color:var(--ink-2); margin-top:8px;" id="acct-email"></p>
+    </div>
+    <a href="admin.html" class="btn btn-outline" id="acct-admin-link" style="display:none;">Admin dashboard</a>
+  </div>
+
+  <h2 class="eyebrow" style="margin-bottom:16px;">Your Orders</h2>
+
+  <div id="acct-orders"></div>
+  <div id="acct-empty" style="display:none; text-align:center; padding:48px 0; color:var(--ink-2);">No orders yet — your future purchases will show up here.</div>
+</main>
+
+<div id="chrome-footer"></div>
+
+<script src="js/api.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/partials.js"></script>
+<script>
+  const STATUS_LABEL = {
+    pending_payment: "Pending payment",
+    placed: "Placed",
+    shipped: "Shipped",
+    delivered: "Delivered",
+    cancelled: "Cancelled",
+  };
+  const STATUS_CLASS = {
+    pending_payment: "status-pending",
+    placed: "status-placed",
+    shipped: "status-shipped",
+    delivered: "status-shipped",
+    cancelled: "status-pending",
+  };
+
+  async function loadAccount() {
+    const user = await fetchMe();
+    if (!user) {
+      window.location.href = "login.html?next=account.html";
+      return;
+    }
+    document.getElementById("acct-name").textContent = user.name;
+    document.getElementById("acct-email").textContent = user.email;
+    if (user.is_admin) document.getElementById("acct-admin-link").style.display = "inline-flex";
+
+    const orders = await pzFetch("/orders/mine");
+    const wrap = document.getElementById("acct-orders");
+    const empty = document.getElementById("acct-empty");
+    if (orders.length === 0) { empty.style.display = "block"; return; }
+
+    wrap.innerHTML = orders.map((o) => `
+      <div class="order-card">
+        <div class="top">
+          <div>
+            <div class="id">${o.order_code}</div>
+            <div class="date">${new Date(o.created_at).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" })}</div>
+          </div>
+          <div class="amount">${formatPrice(o.total)}<div class="status-badge ${STATUS_CLASS[o.status] || "status-placed"}">${STATUS_LABEL[o.status] || o.status}</div></div>
+        </div>
+        <div class="order-thumbs">
+          ${o.items.map((it) => `<div class="t"><img src="${it.image}" alt=""></div>`).join("")}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  mountChrome("");
+  loadAccount();
+</script>
+</body>
+</html>

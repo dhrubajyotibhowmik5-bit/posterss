@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Poster.Zone</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="chrome-header"></div>
+
+<main class="wrap" style="max-width:900px; padding-top:64px; padding-bottom:64px;">
+  <div class="eyebrow">Contact</div>
+  <h1 class="font-serif" style="font-size:clamp(40px,6vw,60px); margin:8px 0 0;">Say hello<span class="accent">.</span></h1>
+
+  <div id="contact-form-wrap">
+    <form id="contact-form" style="margin-top:48px; max-width:520px;" onsubmit="return submitContact(event)">
+      <div class="form-group">
+        <div class="eyebrow">Name</div>
+        <input type="text" required>
+      </div>
+      <div class="form-group">
+        <div class="eyebrow">Email</div>
+        <input type="email" required>
+      </div>
+      <div class="form-group">
+        <div class="eyebrow">Message</div>
+        <textarea rows="5" required></textarea>
+      </div>
+      <button type="submit" class="btn">Send message</button>
+    </form>
+  </div>
+
+  <div id="contact-sent" style="display:none; margin-top:48px; border:1px solid var(--border); padding:32px;">
+    <div class="font-serif" style="font-style:italic; font-size:30px;">Thanks — we'll be in touch.</div>
+    <p style="color:var(--ink-2); margin-top:8px;">We reply within a business day.</p>
+  </div>
+
+  <div style="margin-top:64px; display:grid; gap:32px; grid-template-columns:1fr 1fr; font-size:14px;">
+    <div>
+      <div class="eyebrow" style="margin-bottom:8px;">Support</div>
+      <div>hello@posterzone.in</div>
+    </div>
+    <div>
+      <div class="eyebrow" style="margin-bottom:8px;">Wholesale &amp; Bulk</div>
+      <div>bulk@posterzone.in</div>
+    </div>
+  </div>
+</main>
+
+<div id="chrome-footer"></div>
+
+<script src="js/api.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/partials.js"></script>
+<script>
+  mountChrome("contact");
+  function submitContact(e) {
+    e.preventDefault();
+    document.getElementById("contact-form-wrap").style.display = "none";
+    document.getElementById("contact-sent").style.display = "block";
+    return false;
+  }
+</script>
+</body>
+</html>

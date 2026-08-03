@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Poster.Zone</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="chrome-header"></div>
+
+<main>
+  <div class="wrap" style="padding-top:32px;">
+    <div class="eyebrow">Admin</div>
+    <h1 class="font-serif" style="font-size:clamp(32px,4vw,48px); margin:8px 0 24px;">Dashboard<span class="accent">.</span></h1>
+  </div>
+
+  <div class="admin-shell">
+    <aside class="admin-side">
+      <a href="#" class="active">Overview</a>
+      <a href="#">Products</a>
+      <a href="#">Orders</a>
+      <a href="#">Bulk Upload</a>
+      <a href="#">CSV Import</a>
+      <a href="#">Settings</a>
+    </aside>
+
+    <div class="admin-main">
+      <div class="admin-stats">
+        <div class="stat-card"><div class="num" id="stat-products">0</div><div class="label">Total products</div></div>
+        <div class="stat-card"><div class="num" id="stat-categories">0</div><div class="label">Categories</div></div>
+        <div class="stat-card"><div class="num" id="stat-orders">0</div><div class="label">Orders</div></div>
+        <div class="stat-card"><div class="num" id="stat-revenue">₹0</div><div class="label">Revenue</div></div>
+      </div>
+
+      <div class="admin-toolbar">
+        <h2 class="eyebrow" style="font-size:13px;">Products</h2>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="addProductPrompt()">+ Add product</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:48px;">
+        <table class="admin-table">
+          <thead>
+            <tr><th>Image</th><th>Title</th><th>Category</th><th>Price</th><th>Stock</th><th>Featured</th><th></th></tr>
+          </thead>
+          <tbody id="admin-products-body"></tbody>
+        </table>
+      </div>
+
+      <h2 class="eyebrow" style="font-size:13px; margin-bottom:16px;">Recent Orders</h2>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>
+          </thead>
+          <tbody id="admin-orders-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="chrome-footer"></div>
+
+<script src="js/api.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/partials.js"></script>
+<script>
+  const STATUS_LABEL = { pending_payment: "Pending payment", placed: "Placed", shipped: "Shipped", delivered: "Delivered", cancelled: "Cancelled" };
+  const STATUS_CLASS = { pending_payment: "status-pending", placed: "status-placed", shipped: "status-shipped", delivered: "status-shipped", cancelled: "status-pending" };
+
+  async function loadStats() {
+    const s = await pzFetch("/admin/stats");
+    document.getElementById("stat-products").textContent = s.products;
+    document.getElementById("stat-categories").textContent = s.categories;
+    document.getElementById("stat-orders").textContent = s.orders;
+    document.getElementById("stat-revenue").textContent = formatPrice(s.revenue);
+  }
+
+  async function loadProducts() {
+    const products = await pzFetch("/admin/products");
+    document.getElementById("admin-products-body").innerHTML = products.map((p) => `
+      <tr>
+        <td><img src="${p.image}" alt=""></td>
+        <td>${p.title}</td>
+        <td>${p.category}</td>
+        <td>${formatPrice(p.price)}</td>
+        <td>${p.stock}</td>
+        <td>${p.featured ? "Yes" : "—"}</td>
+        <td style="white-space:nowrap; display:flex; gap:6px;">
+          <button class="btn-ghost" style="padding:4px 8px; border:1px solid var(--border);" onclick="editProductPrompt(${p.id}, ${p.price}, ${p.stock}, ${p.featured})">Edit</button>
+          <button class="btn-ghost" style="padding:4px 8px; border:1px solid var(--border);" onclick="deleteProduct(${p.id}, '${p.title.replace(/'/g, "\\'")}')">Delete</button>
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  async function loadOrders() {
+    const orders = await pzFetch("/admin/orders");
+    document.getElementById("admin-orders-body").innerHTML = orders.map((o) => `
+      <tr>
+        <td>${o.order_code}</td>
+        <td>${o.name}</td>
+        <td>${o.items.reduce((s, i) => s + i.qty, 0)}</td>
+        <td>${formatPrice(o.total)}</td>
+        <td>
+          <select onchange="updateOrderStatus(${o.id}, this.value)" style="font-size:11px; padding:4px; border:1px solid var(--border);">
+            ${Object.keys(STATUS_LABEL).map((k) => `<option value="${k}" ${k === o.status ? "selected" : ""}>${STATUS_LABEL[k]}</option>`).join("")}
+          </select>
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  async function updateOrderStatus(id, status) {
+    try {
+      await pzFetch(`/admin/orders/${id}/status`, { method: "PUT", body: JSON.stringify({ status }) });
+      showToast("Order status updated.");
+      loadStats();
+    } catch (err) {
+      showToast(err.message || "Could not update order.");
+    }
+  }
+
+  async function editProductPrompt(id, currentPrice, currentStock, currentFeatured) {
+    const price = prompt("Price (₹)", currentPrice);
+    if (price === null) return;
+    const stock = prompt("Stock", currentStock);
+    if (stock === null) return;
+    const featured = confirm("Mark as featured? OK = Yes, Cancel = No");
+    try {
+      await pzFetch(`/admin/products/${id}`, { method: "PUT", body: JSON.stringify({ price: Number(price), stock: Number(stock), featured }) });
+      showToast("Product updated.");
+      loadProducts();
+      loadStats();
+    } catch (err) {
+      showToast(err.message || "Could not update product.");
+    }
+  }
+
+  async function deleteProduct(id, title) {
+    if (!confirm(`Delete "${title}"? This cannot be undone.`)) return;
+    try {
+      await pzFetch(`/admin/products/${id}`, { method: "DELETE" });
+      showToast("Product deleted.");
+      loadProducts();
+      loadStats();
+    } catch (err) {
+      showToast(err.message || "Could not delete product.");
+    }
+  }
+
+  async function addProductPrompt() {
+    const title = prompt("Title");
+    if (!title) return;
+    const category = prompt("Category", "Movies");
+    if (!category) return;
+    const price = Number(prompt("Price (₹)", "299"));
+    const image = prompt("Image URL", "https://images.unsplash.com/photo-1489599735734-79b4169c2a78?auto=format&fit=crop&w=900&q=80");
+    if (!image) return;
+    const description = prompt("Description", "") || "";
+    const slug = title.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+    try {
+      await pzFetch("/admin/products", { method: "POST", body: JSON.stringify({ slug, title, category, price, image, description }) });
+      showToast("Product added.");
+      loadProducts();
+      loadStats();
+    } catch (err) {
+      showToast(err.message || "Could not add product.");
+    }
+  }
+
+  async function init() {
+    mountChrome("");
+    const user = await fetchMe();
+    if (!user) { window.location.href = "login.html?next=admin.html"; return; }
+    if (!user.is_admin) { window.location.href = "account.html"; return; }
+    loadStats();
+    loadProducts();
+    loadOrders();
+  }
+  init();
+</script>
+</body>
+</html>

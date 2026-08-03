@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create account — Poster.Zone</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="chrome-header"></div>
+
+<main class="auth-page">
+  <div class="eyebrow">Create account</div>
+  <h1 class="font-serif" style="font-size:44px; margin:8px 0 0;">Join Poster Zone.</h1>
+
+  <form style="margin-top:40px;" onsubmit="return submitSignup(event)">
+    <div class="form-group">
+      <div class="eyebrow">Name</div>
+      <input type="text" id="signup-name" required>
+    </div>
+    <div class="form-group">
+      <div class="eyebrow">Email</div>
+      <input type="email" id="signup-email" required>
+    </div>
+    <div class="form-group">
+      <div class="eyebrow">Password</div>
+      <input type="password" id="signup-password" minlength="6" required>
+    </div>
+    <button type="submit" class="btn btn-block">Create account</button>
+  </form>
+
+  <p class="auth-foot">Already have an account? <a href="login.html">Sign in</a></p>
+</main>
+
+<div id="chrome-footer"></div>
+
+<script src="js/api.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/partials.js"></script>
+<script>
+  mountChrome("");
+  async function submitSignup(e) {
+    e.preventDefault();
+    const name = document.getElementById("signup-name").value.trim();
+    const email = document.getElementById("signup-email").value.trim();
+    const password = document.getElementById("signup-password").value;
+    try {
+      await pzFetch("/auth/signup", { method: "POST", body: JSON.stringify({ name, email, password }) });
+      await pzSyncLocalDataToServer();
+      window.location.href = "account.html";
+    } catch (err) {
+      showToast(err.message || "Could not create account.");
+    }
+    return false;
+  }
+</script>
+</body>
+</html>

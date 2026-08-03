@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poster.Zone — Walls with a story to tell</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="chrome-header"></div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow">Est. 2026 · Curated Wall Art</div>
+        <h1 class="font-serif">
+          Walls with<br>
+          <span class="italic">a story</span><br>
+          <span class="accent">to tell.</span>
+        </h1>
+        <p class="lede">Museum-grade poster prints, obsessively curated across cinema, anime, minimal art &amp; more. Print it, ship it, live with it.</p>
+        <div class="hero-ctas">
+          <a href="shop.html" class="btn">Shop the collection <svg class="hover-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="about.html" class="btn btn-outline">Our story</a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <div class="hero-grid">
+          <div class="big"><img src="https://images.pexels.com/photos/4067759/pexels-photo-4067759.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Featured wall gallery"></div>
+          <div class="cell"><img src="https://images.unsplash.com/photo-1706630909453-c1058a447373?auto=format&fit=crop&w=800&q=80" alt=""></div>
+          <div class="cell"><img src="https://images.unsplash.com/photo-1705420292539-ac64810ef8a1?auto=format&fit=crop&w=800&q=80" alt=""></div>
+        </div>
+
+        <div class="hero-badge">
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </div>
+
+        <div class="hero-tag">
+          <div class="eyebrow">This month</div>
+          <div class="big">Cinema, framed.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-marquee-bg">
+      <span class="scroll">Poster.Zone · Poster.Zone · Poster.Zone · Poster.Zone · Poster.Zone · Poster.Zone · Poster.Zone · Poster.Zone ·&nbsp;</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE STRIP -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span class="item">Free shipping over ₹999</span><span class="item dot">✦</span>
+      <span class="item">Museum-grade paper</span><span class="item dot">✦</span>
+      <span class="item">Hand-packed with care</span><span class="item dot">✦</span>
+      <span class="item">100-year archival ink</span><span class="item dot">✦</span>
+      <span class="item">Ships worldwide</span><span class="item dot">✦</span>
+      <span class="item">Free shipping over ₹999</span><span class="item dot">✦</span>
+      <span class="item">Museum-grade paper</span><span class="item dot">✦</span>
+      <span class="item">Hand-packed with care</span><span class="item dot">✦</span>
+      <span class="item">100-year archival ink</span><span class="item dot">✦</span>
+      <span class="item">Ships worldwide</span><span class="item dot">✦</span>
+    </div>
+  </div>
+
+  <!-- FEATURED GRID -->
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Featured Prints</div>
+        <h2>This week on the wall.</h2>
+      </div>
+      <a href="shop.html" class="view-all link-underline">View all <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="grid-4" id="featured-grid"></div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories-section">
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+    <div class="wrap">
+      <div class="eyebrow" style="color:rgba(255,255,255,0.5);">Explore</div>
+      <h2 class="font-serif" style="font-size:clamp(36px,5vw,60px); margin:8px 0 48px;">By category.</h2>
+      <div class="cat-list" id="category-list"></div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL SPLIT -->
+  <section class="section wrap split">
+    <div>
+      <div class="eyebrow">Craft</div>
+      <h2 class="font-serif" style="font-size:clamp(36px,5vw,60px);">Printed on paper<br>worthy of the art.</h2>
+      <p>Every Poster Zone print is produced on 200-gsm matte archival stock, using giclée pigments that resist fade for 100+ years. Then hand-inspected, tube-shipped, and delivered to your door.</p>
+      <a href="shop.html" class="btn mt-8">Shop all prints <svg class="hover-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="media">
+      <img src="https://images.unsplash.com/photo-1695634183934-eeb0e7688f6d?auto=format&fit=crop&w=1000&q=80" alt="Poster on a modern wall">
+    </div>
+  </section>
+</main>
+
+<div id="chrome-footer"></div>
+
+<script src="js/api.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/partials.js"></script>
+<script src="js/render.js"></script>
+<script>
+  mountChrome("home"); renderHome();
+  document.addEventListener("pz:products-ready", renderHome);
+</script>
+</body>
+</html>

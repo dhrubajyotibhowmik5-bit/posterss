@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — Poster.Zone</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="chrome-header"></div>
+
+<main class="wrap" style="padding-top:48px; padding-bottom:64px;">
+  <div class="breadcrumb">
+    <a href="shop.html">Shop</a> / <a href="shop.html" id="breadcrumb-cat">Category</a> / <span class="current" id="breadcrumb-title">Title</span>
+  </div>
+
+  <div class="pdp-layout">
+    <div>
+      <div class="pdp-main-img"><img id="pdp-main-image" src="" alt=""></div>
+      <div class="pdp-thumbs">
+        <div class="thumb"><img src="" alt=""></div>
+        <div class="thumb"><img src="" alt=""></div>
+        <div class="thumb"><img src="" alt=""></div>
+      </div>
+    </div>
+
+    <div class="pdp-info">
+      <div class="eyebrow" id="pdp-eyebrow">Category</div>
+      <h1 id="pdp-title">Title</h1>
+      <div class="pdp-price" id="pdp-price">₹0</div>
+      <p class="pdp-desc" id="pdp-desc">Description</p>
+
+      <div class="pdp-block">
+        <div class="eyebrow" style="margin-bottom:12px;">Size</div>
+        <div class="size-opts" id="pdp-sizes"></div>
+      </div>
+
+      <div class="pdp-actions">
+        <div class="qty-box" style="border:1px solid var(--ink);">
+          <button onclick="changeQty(-1)">−</button>
+          <span id="pdp-qty" style="width:32px;">1</span>
+          <button onclick="changeQty(1)">+</button>
+        </div>
+        <button class="btn" onclick="addPdpToCart()">Add to cart <svg class="hover-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        <button class="wish-toggle" id="pdp-wish-toggle" onclick="togglePdpWish()" aria-label="Save to wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
+        </button>
+      </div>
+
+      <div class="reassure">
+        <div class="item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="6" width="15" height="12" rx="1"/><path d="M16 10h4l3 3v5h-7z"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg>
+          <div class="t">Free over ₹999</div>
+          <div class="s">India-wide</div>
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+          <div class="t">Tube shipped</div>
+          <div class="s">Crease-free</div>
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 4 5v6c0 5 3.4 9 8 11 4.6-2 8-6 8-11V5l-8-3Z"/></svg>
+          <div class="t">100-yr fade</div>
+          <div class="s">Archival ink</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="related-section" id="related-section">
+    <div class="eyebrow" style="margin-bottom:12px;">You may also love</div>
+    <h2 class="font-serif" style="font-size:clamp(32px,4vw,48px); margin-bottom:40px;">More in <span id="related-cat"></span>.</h2>
+    <div class="grid-4" id="related-grid"></div>
+  </section>
+</main>
+
+<div id="chrome-footer"></div>
+
+<script src="js/api.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/partials.js"></script>
+<script src="js/render.js"></script>
+<script>
+  mountChrome("");
+  renderProduct();
+  document.addEventListener("pz:products-ready", renderProduct);
+</script>
+</body>
+</html>

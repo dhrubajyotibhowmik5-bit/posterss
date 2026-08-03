@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — Poster.Zone</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="chrome-header"></div>
+
+<main class="auth-page">
+  <div class="eyebrow">Welcome back</div>
+  <h1 class="font-serif" style="font-size:44px; margin:8px 0 0;">Sign in<span class="accent">.</span></h1>
+
+  <button class="btn btn-outline btn-block" style="margin-top:40px; gap:12px;" onclick="showToast('This is a static mockup — Google sign-in is not wired up.')">
+    <span style="font-size:18px; line-height:1;">G</span> Continue with Google
+  </button>
+
+  <div class="divider-or">
+    <div class="line"></div><span>or</span><div class="line"></div>
+  </div>
+
+  <form onsubmit="return submitLogin(event)">
+    <div class="form-group">
+      <div class="eyebrow">Email</div>
+      <input type="email" id="login-email" required>
+    </div>
+    <div class="form-group">
+      <div class="eyebrow">Password</div>
+      <input type="password" id="login-password" required>
+    </div>
+    <button type="submit" class="btn btn-block">Sign in</button>
+  </form>
+
+  <p class="auth-foot">No account? <a href="signup.html">Create one</a></p>
+  <p class="auth-small"><a href="admin.html">Admin login →</a></p>
+</main>
+
+<div id="chrome-footer"></div>
+
+<script src="js/api.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/partials.js"></script>
+<script>
+  mountChrome("");
+  async function submitLogin(e) {
+    e.preventDefault();
+    const email = document.getElementById("login-email").value.trim();
+    const password = document.getElementById("login-password").value;
+    try {
+      await pzFetch("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
+      await pzSyncLocalDataToServer();
+      const params = new URLSearchParams(window.location.search);
+      window.location.href = params.get("next") || "account.html";
+    } catch (err) {
+      showToast(err.message || "Could not sign in.");
+    }
+    return false;
+  }
+</script>
+</body>
+</html>

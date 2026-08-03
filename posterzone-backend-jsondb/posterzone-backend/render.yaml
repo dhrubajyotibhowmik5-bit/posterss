@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: posterzone
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    # NOTE: Render's free plan does not support persistent disks.
+    # On the free plan, db/data.json will reset on every restart/redeploy.
+    # If you upgrade to a paid instance type, uncomment the disk block below
+    # and it will keep your JSON data file across restarts.
+    # disk:
+    #   name: posterzone-data
+    #   mountPath: /data
+    #   sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: ./data
+        # If you add the persistent disk above, change this to: /data
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@posterzone.test
+      - key: ADMIN_PASSWORD
+        sync: false

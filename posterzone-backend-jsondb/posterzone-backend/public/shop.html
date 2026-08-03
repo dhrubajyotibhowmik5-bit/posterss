@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop — Poster.Zone</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="chrome-header"></div>
+
+<main class="wrap" style="padding-top:48px; padding-bottom:64px;">
+  <div class="page-head">
+    <div class="eyebrow">Shop</div>
+    <h1 id="shop-heading">All prints.</h1>
+    <p id="shop-search-note" class="lede" style="display:none; color:var(--ink-2); margin-top:12px;"></p>
+  </div>
+
+  <div class="shop-layout">
+    <aside class="filters">
+      <div class="eyebrow" style="margin-bottom:16px;">Categories</div>
+      <ul id="cat-filters"></ul>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger open" id="trig-price" onclick="toggleAccordion('price')">
+          Price
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content open" id="cont-price">Prints from ₹189. Choose your size to see final price.</div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger open" id="trig-size" onclick="toggleAccordion('size')">
+          Size
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content open" id="cont-size">
+          <div>A4 · 8″×11″</div>
+          <div>A3 · 12″×17″</div>
+          <div>A2 · 17″×23″</div>
+        </div>
+      </div>
+    </aside>
+
+    <div>
+      <div class="shop-toolbar">
+        <div class="count" id="shop-count">0 prints</div>
+        <select id="shop-sort" onchange="setShopSort(this.value)">
+          <option value="featured">Featured</option>
+          <option value="price_asc">Price: Low → High</option>
+          <option value="price_desc">Price: High → Low</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+
+      <div class="grid-3" id="shop-grid"></div>
+      <div class="empty-state" id="shop-empty" style="display:none;">
+        <div class="msg">No prints found.</div>
+        <p>Try a different filter.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="chrome-footer"></div>
+
+<script src="js/api.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/partials.js"></script>
+<script src="js/render.js"></script>
+<script>
+  mountChrome("shop");
+  renderShop();
+  document.getElementById("shop-sort").value = qs("sort") || "featured";
+  document.addEventListener("pz:products-ready", renderShop);
+</script>
+</body>
+</html>
